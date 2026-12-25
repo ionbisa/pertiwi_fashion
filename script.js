@@ -17,110 +17,237 @@ const categoryPrices = {
   Mukenah: 285000,
 };
 
-function product(id, category, model, desc, ...gallery) {
+function product(id, category, model, desc, specs, ...gallery) {
   return {
     id, category, name: `${category} ${model}`, desc, cardImage: gallery[0], gallery,
     price: categoryPrices[category] ?? null,
     unit: category === "Gamis" ? "Satu potong" : "Satu set",
     options: { sizes: category === "Mukenah" ? ["All Size"] : ["All Size", "Big Size"] },
-    specs: ["Detail ukuran, bahan, dan stok dapat dikonfirmasi melalui WhatsApp."],
+    specs,
+    sizeChart: category === "Mukenah" ? null : gallery.at(-1),
   };
 }
+
+const mukenahSpecs = [
+  "Atasan mukena dengan tepian bermotif bunga dan rok panjang senada.",
+  "Foto katalog juga menampilkan tas kecil dengan motif yang sama.",
+  "Hubungi admin untuk memastikan bahan, ukuran, dan kelengkapan set."
+];
 
 const products = [
   product(13, "Pajamas", "Blue",
     "Piyama biru muda berlengan pendek dengan celana panjang.",
+    [
+      "Atasan berkerah dengan kancing depan dan lengan pendek.",
+      "Celana panjang senada.",
+      "Bahan rayon premium.",
+      "Saku dada dengan lis kontras.",
+      "All Size — lingkar dada 115 cm, panjang baju 70 cm, panjang celana 100 cm.",
+      "Big Size — lingkar dada 140 cm, panjang baju 75 cm, panjang celana 105 cm."
+    ],
     "img/produk/Pajamas/Pajamas Blue/Pajamas Blue_1.png",
     "img/produk/Pajamas/Pajamas Blue/Pajamas Blue_2.png",
     "img/produk/Pajamas/Pajamas Blue/Pajamas Blue_3.png",
     "img/produk/Pajamas/Pajamas Blue/Pajamas Blue_4.png"),
   product(14, "Pajamas", "Green",
     "Piyama hijau pastel dengan atasan dan celana pendek.",
+    [
+      "Atasan berkerah dengan kancing depan dan lengan pendek.",
+      "Celana pendek senada.",
+      "Bahan rayon premium.",
+      "Saku dada dengan lis kontras.",
+      "All Size — lingkar dada 115 cm, panjang baju 70 cm, panjang celana 45 cm.",
+      "Big Size — lingkar dada 140 cm, panjang baju 75 cm, panjang celana 55 cm."
+    ],
     "img/produk/Pajamas/Pajamas Green/Pajamas Green_1.png",
     "img/produk/Pajamas/Pajamas Green/Pajamas Green_2.png",
     "img/produk/Pajamas/Pajamas Green/Pajamas Green_3.png",
     "img/produk/Pajamas/Pajamas Green/Pajama Green_4.png"),
   product(15, "Pajamas", "Leopard Pink",
     "Motif leopard merah muda dengan celana panjang.",
+    [
+      "Atasan berkerah dengan kancing depan dan lengan pendek.",
+      "Celana panjang senada.",
+      "All Size — lingkar dada 115 cm, panjang baju 70 cm, panjang celana 100 cm.",
+      "Big Size — lingkar dada 140 cm, panjang baju 75 cm, panjang celana 105 cm."
+    ],
     "img/produk/Pajamas/Pajamas Leopard Pink/Pink Leopard Pink_1.png",
     "img/produk/Pajamas/Pajamas Leopard Pink/Pink Leopard Pink_2.png",
     "img/produk/Pajamas/Pajamas Leopard Pink/Pink Leopard Pink_3.png",
     "img/produk/Pajamas/Pajamas Leopard Pink/Pink Leopard Pink_4.png"),
   product(16, "Pajamas", "Pink",
     "Piyama merah muda berlengan panjang dengan celana senada.",
-    "img/produk/Pajamas/Pajamas Pink/Pajamas Pink_1.png"),
+    [
+      "Atasan berkerah dengan kancing depan dan lengan panjang.",
+      "Celana panjang senada.",
+      "All Size — lingkar dada 115 cm, panjang baju 70 cm, panjang celana 100 cm.",
+      "Big Size — lingkar dada 140 cm, panjang baju 75 cm, panjang celana 105 cm."
+    ],
+    "img/produk/Pajamas/Pajamas Pink/Pajamas Pink_1.png",
+    "img/produk/Pajamas/Pajamas Pink/Pajamas Pink_2.png",
+    "img/produk/Pajamas/Pajamas Pink/Pajamas Pink_3.png",
+    "img/produk/Pajamas/Pajamas Pink/Pajamas Pink_4.png",
+    "img/produk/Pajamas/Pajamas Pink/Pajamas Pink_5.png"),
   product(17, "Pajamas", "Polkadot Butter Yellow",
     "Polkadot kecil pada setelan pendek berwarna kuning mentega.",
+    [
+      "Atasan berkerah dengan kancing depan dan lengan pendek.",
+      "Celana pendek senada.",
+      "All Size — lingkar dada 115 cm, panjang baju 70 cm, panjang celana 45 cm.",
+      "Big Size — lingkar dada 140 cm, panjang baju 75 cm, panjang celana 55 cm."
+    ],
     "img/produk/Pajamas/Pajamas Polkadot Butter Yellow/Pokladot Butter Yellow_1.png",
     "img/produk/Pajamas/Pajamas Polkadot Butter Yellow/Pokladot Butter Yellow_2.png",
     "img/produk/Pajamas/Pajamas Polkadot Butter Yellow/Pokladot Butter Yellow_3.png"),
   product(18, "Pajamas", "Sahara",
     "Piyama lengan panjang bermotif abstrak bernuansa pasir.",
-    "img/produk/Pajamas/Pajamas Sahara/Pajamas Sahara_1.png"),
+    [
+      "Atasan berkerah dengan kancing depan dan lengan panjang.",
+      "Celana panjang senada.",
+      "All Size — lingkar dada 115 cm, panjang baju 70 cm, panjang celana 100 cm.",
+      "Big Size — lingkar dada 140 cm, panjang baju 75 cm, panjang celana 105 cm."
+    ],
+    "img/produk/Pajamas/Pajamas Sahara/Pajamas Sahara_1.png",
+    "img/produk/Pajamas/Pajamas Sahara/Pajamas Sahara_2.png",
+    "img/produk/Pajamas/Pajamas Sahara/Pajamas Sahara_3.png",
+    "img/produk/Pajamas/Pajamas Sahara/Pajamas Sahara_4.png",
+    "img/produk/Pajamas/Pajamas Sahara/Pajamas Sahara_5.png"),
   product(19, "Pajamas", "Salur Blue – Celana Panjang",
     "Atasan lengan pendek dan celana panjang bergaris biru putih.",
+    [
+      "Atasan berkerah dengan kancing depan dan lengan pendek.",
+      "Celana panjang senada.",
+      "Bahan rayon premium.",
+      "All Size — lingkar dada 115 cm, panjang baju 70 cm, panjang celana 100 cm.",
+      "Big Size — lingkar dada 140 cm, panjang baju 75 cm, panjang celana 105 cm."
+    ],
     "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Panjang/1. Salur Blue_PDPJ_1.png",
     "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Panjang/1. Salur Blue_PDPJ_2.png",
     "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Panjang/1. Salur Blue_PDPJ_3.png",
     "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Panjang/1. Salur Blue_PDPJ_4.png"),
   product(20, "Pajamas", "Salur Blue – Celana Pendek",
     "Atasan dan celana pendek dengan garis biru putih.",
-    "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Pendek/1. Pajamas Salur blue_1.png",
-    "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Pendek/1. Pajamas Salur blue_2.png",
-    "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Pendek/1. Pajamas Salur blue_3.png"),
+    [
+      "Atasan berkerah dengan kancing depan dan lengan pendek.",
+      "Celana pendek senada.",
+      "All Size — lingkar dada 115 cm, panjang baju 70 cm, panjang celana 45 cm.",
+      "Big Size — lingkar dada 140 cm, panjang baju 75 cm, panjang celana 55 cm."
+    ],
+    "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Pendek/1. Pajamas Salur Blue_1.png",
+    "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Pendek/1. Pajamas Salur Blue_2.png",
+    "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Pendek/1. Pajamas Salur Blue_3.png",
+    "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Pendek/1. Pajamas Salur Blue_4.png",
+    "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Pendek/1. Pajamas Salur Blue_5.png"),
   product(10, "One Set", "Azalea Lurus",
     "Atasan lurus bermotif dedaunan hijau dan bunga jingga.",
+    [
+      "Atasan lengan panjang berpotongan lurus dan celana panjang lebar bermotif senada.",
+      "All Size — lingkar dada 115 cm, panjang baju 70 cm, panjang celana 100 cm.",
+      "Big Size — lingkar dada 140 cm, panjang baju 75 cm, panjang celana 105 cm."
+    ],
     "img/produk/One Set/One Set Azalea/2. One Set Azalea_Lurus/One Set Azalea_Lurus_1.png",
     "img/produk/One Set/One Set Azalea/2. One Set Azalea_Lurus/One Set Azalea_Lurus_2.png",
     "img/produk/One Set/One Set Azalea/2. One Set Azalea_Lurus/One Set Azalea_Lurus_3.png",
     "img/produk/One Set/One Set Azalea/2. One Set Azalea_Lurus/One Set Azalea_Lurus_4.png"),
   product(11, "One Set", "Azalea Serut",
     "Atasan serut dengan motif botani bernuansa krem.",
+    [
+      "Atasan lengan panjang dengan serut di pinggang dan celana panjang lebar bermotif senada.",
+      "All Size — lingkar dada 115 cm, panjang baju 70 cm, panjang celana 100 cm.",
+      "Big Size — lingkar dada 140 cm, panjang baju 75 cm, panjang celana 105 cm."
+    ],
     "img/produk/One Set/One Set Azalea/1. One Set Azalea_Srut/One Set Azalea_Serut_1.png",
     "img/produk/One Set/One Set Azalea/1. One Set Azalea_Srut/One Set Azalea_Serut_2.png",
     "img/produk/One Set/One Set Azalea/1. One Set Azalea_Srut/One Set Azalea_Serut_3.png",
     "img/produk/One Set/One Set Azalea/1. One Set Azalea_Srut/One Set Azalea_Serut_4.png"),
   product(8, "One Set", "Floral Pastel Lurus",
     "Atasan lurus dan celana lebar bermotif bunga pastel.",
+    [
+      "Atasan lengan panjang berpotongan lurus dan celana panjang lebar bermotif senada.",
+      "Bahan rayon.",
+      "All Size — lingkar dada 115 cm, panjang baju 70 cm, panjang celana 100 cm.",
+      "Big Size — lingkar dada 140 cm, panjang baju 75 cm, panjang celana 105 cm."
+    ],
     "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Lurus/One Set Floral Pastel_Lurus_1.png",
     "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Lurus/One Set Floral Pastel_Lurus_2.png",
     "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Lurus/One Set Floral Pastel_Lurus_3.png",
     "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Lurus/One Set Floral Pastel_Lurus_4.png"),
   product(9, "One Set", "Floral Pastel Serut",
     "Atasan serut dan celana panjang bermotif bunga pastel.",
+    [
+      "Atasan lengan panjang dengan serut di pinggang dan celana panjang lebar bermotif senada.",
+      "Bahan rayon.",
+      "All Size — lingkar dada 115 cm, panjang baju 70 cm, panjang celana 100 cm.",
+      "Big Size — lingkar dada 140 cm, panjang baju 75 cm, panjang celana 105 cm."
+    ],
     "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Srut/One Set Floral Pastel_Srut_1.png",
     "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Srut/One Set Floral Pastel_Srut_2.png",
     "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Srut/One Set Floral Pastel_Srut_3.png",
     "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Srut/One Set Floral Pastel_Srut_4.png"),
   product(12, "One Set", "Pretty Bloom",
     "Setelan bermotif bunga merah besar dengan dasar krem.",
+    [
+      "Atasan lengan panjang berpotongan lurus dan celana panjang lebar bermotif senada.",
+      "All Size — lingkar dada 115 cm, panjang baju 70 cm, panjang celana 100 cm.",
+      "Big Size — lingkar dada 140 cm, panjang baju 75 cm, panjang celana 105 cm."
+    ],
     "img/produk/One Set/One Set Pretty Bloom/One Set Pretty Bloom_1.png",
     "img/produk/One Set/One Set Pretty Bloom/One Set Pretty Bloom_2.png",
     "img/produk/One Set/One Set Pretty Bloom/One Set Pretty Bloom_3.png",
     "img/produk/One Set/One Set Pretty Bloom/One Set Pretty Bloom_4.png"),
   product(1, "Gamis", "Anaya Flora",
     "Bunga bernuansa kuning keemasan dengan aksen daun hijau.",
-    "img/produk/Gamis/Gamis Anaya Flora/Gamis Anaya Flora_1.png"),
+    [
+      "Kerah mandarin, kancing depan, dan lengan panjang bermanset.",
+      "Saku samping dan aksen rimpel di bagian bawah.",
+      "Bahan rayon premium.",
+      "All Size — lingkar dada 115 cm, panjang baju 130 cm.",
+      "Big Size — lingkar dada 140 cm, panjang baju 135 cm."
+    ],
+    "img/produk/Gamis/Gamis Anaya Flora/Gamis Anaya Flora_1.png",
+    "img/produk/Gamis/Gamis Anaya Flora/Gamis Anaya Floral_2.png",
+    "img/produk/Gamis/Gamis Anaya Flora/Gamis Anaya Floral_3.png",
+    "img/produk/Gamis/Gamis Anaya Flora/Gamis Anaya Flora_4.png"),
   product(2, "Gamis", "Rosella Bloom",
     "Bunga merah muda di atas dasar merah bernuansa anggur.",
-    "img/produk/Gamis/Gamis Rosella Bloom/Gamis Rosella Bloom_1.png"),
+    [
+      "Kerah mandarin, kancing depan, dan lengan panjang bermanset.",
+      "Saku samping dan aksen rimpel di bagian bawah.",
+      "All Size — lingkar dada 115 cm, panjang baju 130 cm.",
+      "Big Size — lingkar dada 140 cm, panjang baju 135 cm."
+    ],
+    "img/produk/Gamis/Gamis Rosella Bloom/Gamis Rosella Bloom_1.png",
+    "img/produk/Gamis/Gamis Rosella Bloom/Gamis Rosella Bloom_2.png",
+    "img/produk/Gamis/Gamis Rosella Bloom/Gamis Rosella Bloom_3.png",
+    "img/produk/Gamis/Gamis Rosella Bloom/Gamis Rosella Bloom_4.png"),
   product(3, "Mukenah", "Nayara Blue",
     "Motif bunga lembut dalam nuansa biru muda.",
-    "img/produk/Mukenah/Nayara Blue/Nayara Blue_1.png"),
+    mukenahSpecs,
+    "img/produk/Mukenah/Nayara Blue/Nayara Blue_1.png",
+    "img/produk/Mukenah/Nayara Blue/Nayara Blue_2.png"),
   product(4, "Mukenah", "Nayara Cream",
     "Warna krem hangat dengan motif bunga halus.",
-    "img/produk/Mukenah/Nayara Cream/Nayara Cream_1.png"),
+    mukenahSpecs,
+    "img/produk/Mukenah/Nayara Cream/Nayara Cream_1.png",
+    "img/produk/Mukenah/Nayara Cream/Nayara Cream_2.png"),
   product(5, "Mukenah", "Nayara Green",
     "Hijau lembut dengan motif bunga bernuansa pastel.",
-    "img/produk/Mukenah/Nayara Green/Nayara Green_1.png"),
+    mukenahSpecs,
+    "img/produk/Mukenah/Nayara Green/Nayara Green_1.png",
+    "img/produk/Mukenah/Nayara Green/Nayara Green_2.png",
+    "img/produk/Mukenah/Nayara Green/Nayara Green_3.png"),
   product(6, "Mukenah", "Nayara Noir",
     "Motif bunga terang yang kontras dengan dasar hitam.",
+    mukenahSpecs,
     "img/produk/Mukenah/Nayara Noir/Nayara Noir_1.png",
     "img/produk/Mukenah/Nayara Noir/Nayara Noir_2.png",
-    "img/produk/Mukenah/Nayara Noir/Nayara Noir_3.png"),
+    "img/produk/Mukenah/Nayara Noir/Nayara Noir_3.png",
+    "img/produk/Mukenah/Nayara Noir/Nayara Noir_4.png"),
   product(7, "Mukenah", "Nayara Violet",
     "Ungu lilac dengan motif bunga senada.",
-    "img/produk/Mukenah/Nayara Violet/Nayara Violet_1.png"),
+    mukenahSpecs,
+    "img/produk/Mukenah/Nayara Violet/Nayara Violet_1.png",
+    "img/produk/Mukenah/Nayara Violet/Nayara Violet_2.png"),
 ];
 
 let cart = [];
@@ -183,7 +310,7 @@ function renderProducts() {
   const keyword = productSearchQuery.trim().toLowerCase().replaceAll("piyama", "pajamas").replace(/\bmukena\b/g, "mukenah");
   const visibleProducts = products.filter((product) => {
     const matchesKeyword = keyword
-      ? [product.name, product.category, product.desc, product.unit]
+      ? [product.name, product.category, product.desc, product.unit, ...product.specs]
           .join(" ")
           .toLowerCase()
           .includes(keyword)
@@ -429,6 +556,11 @@ function renderProductDetail() {
                 .join("")}
             </div>
           </div>
+          ` : ""}
+          ${product.sizeChart ? `
+            <a class="d-inline-block mb-2 text-success" href="${product.sizeChart}" target="_blank" rel="noopener">
+              Lihat tabel ukuran lengkap (tab baru)
+            </a>
           ` : ""}
           ${options.sizes?.length ? `
           <div class="detail-option-row align-start">
