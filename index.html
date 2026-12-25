@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Judul SEO -->
-    <title>Pertiwi Fashion Cirebon | Daster, Mukena &amp; Piyama</title>
+    <title>Pertiwi Fashion Cirebon | Gamis, One Set, Mukena &amp; Piyama</title>
 
     <!-- Deskripsi SEO -->
     <meta
       name="description"
-      content="Cari daster, mukena, dan piyama nyaman di Pertiwi Fashion Cirebon. Lihat koleksi pakaian wanita dan tanyakan ukuran, stok, serta pemesanan melalui WhatsApp."
+      content="Cari gamis, one set, mukena, dan piyama nyaman di Pertiwi Fashion Cirebon. Lihat koleksi pakaian wanita dan tanyakan ukuran, stok, serta pemesanan melalui WhatsApp."
     />
 
     <meta name="theme-color" content="#FFF8F0" />
@@ -42,12 +42,12 @@
     <!-- Open Graph untuk WhatsApp, Facebook, dan LinkedIn -->
     <meta
       property="og:title"
-      content="Pertiwi Fashion Cirebon | Daster, Mukena & Piyama"
+      content="Pertiwi Fashion Cirebon | Gamis, One Set, Mukena & Piyama"
     />
 
     <meta
       property="og:description"
-      content="Koleksi daster, mukena, dan piyama nyaman dari Pertiwi Fashion Cirebon. Hubungi kami untuk informasi ukuran, stok, dan pemesanan."
+      content="Koleksi gamis, one set, mukena, dan piyama nyaman dari Pertiwi Fashion Cirebon. Hubungi kami untuk informasi ukuran, stok, dan pemesanan."
     />
 
     <meta
@@ -70,12 +70,12 @@
 
     <meta
       name="twitter:title"
-      content="Pertiwi Fashion Cirebon | Daster, Mukena & Piyama"
+      content="Pertiwi Fashion Cirebon | Gamis, One Set, Mukena & Piyama"
     />
 
     <meta
       name="twitter:description"
-      content="Koleksi daster, mukena, dan piyama nyaman dari Pertiwi Fashion Cirebon. Tanyakan ukuran dan stok melalui WhatsApp."
+      content="Koleksi gamis, one set, mukena, dan piyama nyaman dari Pertiwi Fashion Cirebon. Tanyakan ukuran dan stok melalui WhatsApp."
     />
 
     <meta
@@ -142,7 +142,7 @@
             "@id": "https://pertiwifashion.com/#webpage",
             "url": "https://pertiwifashion.com/",
             "name": "Pertiwi Fashion Cirebon",
-            "description": "Pertiwi Fashion Cirebon menyediakan koleksi daster, mukena, dan piyama untuk kebutuhan harian.",
+            "description": "Pertiwi Fashion Cirebon menyediakan koleksi gamis, one set, mukena, dan piyama untuk kebutuhan harian.",
             "isPartOf": {
               "@id": "https://pertiwifashion.com/#website"
             },
@@ -175,7 +175,7 @@
     />
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=ukuran-2" />
   </head>
   <body>
     <!-- Navbar -->
@@ -218,7 +218,7 @@
                 <input
                   type="search"
                   id="productSearch"
-                  placeholder="Cari pajamas, mukena, daster..."
+                  placeholder="Cari produk atau motif..."
                   aria-label="Cari produk"
                 />
                 <button type="submit" aria-label="Cari produk">
@@ -289,49 +289,6 @@
       </div>
     </section>
 
-    <!-- Category -->
-    <section class="category-section">
-      <div class="container">
-        <div class="row g-3 text-center">
-          <div class="col-6 col-md-4 col-lg">
-            <a
-              class="category-card category-pajamas"
-              href="#produk"
-              data-category-filter="Pajamas"
-            >
-              <span class="category-icon"
-                ><i class="bi bi-moon-stars"></i
-              ></span>
-              <span>Pajamas</span
-              ><i class="bi bi-arrow-up-right category-arrow"></i>
-            </a>
-          </div>
-          <div class="col-6 col-md-4 col-lg">
-            <a
-              class="category-card category-mukena"
-              href="#produk"
-              data-category-filter="Mukena"
-            >
-              <span class="category-icon"><i class="bi bi-stars"></i></span>
-              <span>Mukena</span
-              ><i class="bi bi-arrow-up-right category-arrow"></i>
-            </a>
-          </div>
-          <div class="col-6 col-md-4 col-lg">
-            <a
-              class="category-card category-daster"
-              href="#produk"
-              data-category-filter="Daster"
-            >
-              <span class="category-icon"><i class="bi bi-flower1"></i></span>
-              <span>Daster</span
-              ><i class="bi bi-arrow-up-right category-arrow"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Produk -->
     <section id="produk" class="product-section">
       <div class="container">
@@ -339,10 +296,18 @@
           <span>Produk Kami</span>
           <h2>Koleksi Pertiwi Fashion</h2>
           <p>
-            Pilihan nyaman untuk istirahat, beribadah, dan bersantai di rumah.
+            Pilih motif bunga, salur, atau warna polos favoritmu.
           </p>
         </div>
 
+        <div id="categoryPrices" aria-label="Harga koleksi" class="category-prices"></div>
+        <nav class="collection-tabs" aria-label="Filter koleksi">
+          <a href="#produk" data-category-filter="">Semua</a>
+          <a href="#produk" data-category-filter="Pajamas">Pajamas</a>
+          <a href="#produk" data-category-filter="One Set">One Set</a>
+          <a href="#produk" data-category-filter="Gamis">Gamis</a>
+          <a href="#produk" data-category-filter="Mukenah">Mukenah</a>
+        </nav>
         <div
           class="product-filter-status"
           id="productFilterStatus"
@@ -573,8 +538,9 @@
           <span id="cartTotal">0 item</span>
         </div>
 
+        <div id="cartSubtotal" class="mt-2 fw-semibold" hidden></div>
         <button class="btn btn-success w-100 mt-3" onclick="checkoutWhatsApp()">
-          <i class="bi bi-whatsapp"></i> Kirim Permintaan
+          <i class="bi bi-whatsapp"></i> Lanjut ke Checkout
         </button>
 
         <button
@@ -613,8 +579,9 @@
             <h2>Jelajahi</h2>
             <a href="#produk">Koleksi</a>
             <a href="#produk" data-category-filter="Pajamas">Pajamas</a>
-            <a href="#produk" data-category-filter="Mukena">Mukena</a>
-            <a href="#produk" data-category-filter="Daster">Daster</a>
+            <a href="#produk" data-category-filter="One Set">One Set</a>
+            <a href="#produk" data-category-filter="Gamis">Gamis</a>
+            <a href="#produk" data-category-filter="Mukenah">Mukenah</a>
           </div>
           <div class="footer-column">
             <h2>Bantuan &amp; kontak</h2>
@@ -670,6 +637,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Custom JS -->
-    <script src="script.js?v=contact-08211018885"></script>
+    <script src="script.js?v=ukuran-2"></script>
   </body>
 </html>

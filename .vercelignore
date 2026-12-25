@@ -1,0 +1,6 @@
+.env*
+.aws/
+.agents/
+.codex/
+dist/
+*.zip

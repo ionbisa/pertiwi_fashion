@@ -1,0 +1,9 @@
+{
+  "name": "pertiwi-fashion",
+  "private": true,
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "npm test && node build.js"
+  }
+}

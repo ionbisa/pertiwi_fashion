@@ -46,7 +46,14 @@ Clone repository:
     git clone https://github.com/ionbisa/pertiwi_fashion.git
     cd pertiwi_fashion
 
-Petunjuk instalasi dan menjalankan aplikasi akan ditambahkan sesuai teknologi yang digunakan dalam proyek.
+Gunakan Node.js 24 dan jalankan `npm run build`. Perintah ini menjalankan tes, memeriksa gambar dan membuat folder publik `dist`.
+
+## Deploy ke Vercel
+
+1. Ekstrak ZIP dan buka folder yang berisi vercel.json.
+2. Jalankan `npx vercel login`, lalu `npx vercel` untuk membuat preview. Gunakan folder saat ini sebagai root dan pertahankan konfigurasi proyek.
+3. Periksa checkout di preview. Pastikan harga produk, rekening, QRIS, dan nomor admin sesuai.
+4. Jalankan `npx vercel --prod` untuk menerbitkan. Domain pertiwifashion.com pada metadata perlu disesuaikan jika memakai domain lain.
 
 ## Repository
 
@@ -57,3 +64,7 @@ https://github.com/ionbisa/pertiwi_fashion
 Ketentuan penggunaan kode sumber belum ditetapkan.
 
 Logo, foto produk, dan materi merek tidak otomatis diberikan izin penggunaan ulang melalui publikasi repository ini.
+
+## Ongkir checkout
+
+Pelanggan mengirim rincian pesanan, alamat dan estimasi berat melalui WhatsApp. Admin Pertiwi Fashion mengonfirmasi ongkir dan total sebelum pembayaran Mandiri atau QRIS. Website dapat dihosting secara statis tanpa API key.

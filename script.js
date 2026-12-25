@@ -1,222 +1,126 @@
 const whatsappNumber = "628211018885";
+const shippingOrigin = {
+  village: "Tukmudal",
+  district: "Sumber",
+  regency: "Cirebon",
+  province: "Jawa Barat",
+  postalCode: "45611",
+};
 const marketplaceSearchUrls = {
   shopee: "https://shopee.co.id/search?keyword=",
   tiktok: "https://www.tiktok.com/search?q=",
 };
+const categoryPrices = {
+  Pajamas: 185000,
+  "One Set": 185000,
+  Gamis: 190000,
+  Mukenah: 285000,
+};
+
+function product(id, category, model, desc, ...gallery) {
+  return {
+    id, category, name: `${category} ${model}`, desc, cardImage: gallery[0], gallery,
+    price: categoryPrices[category] ?? null,
+    unit: category === "Gamis" ? "Satu potong" : "Satu set",
+    options: { sizes: category === "Mukenah" ? ["All Size"] : ["All Size", "Big Size"] },
+    specs: ["Detail ukuran, bahan, dan stok dapat dikonfirmasi melalui WhatsApp."],
+  };
+}
+
 const products = [
-  {
-    id: 2,
-    name: "Pajamas Set Mellow",
-    category: "Pajamas",
-    price: 189000,
-    desc: "Set piyama modern dengan bahan lembut untuk tidur yang lebih nyaman.",
-    icon: "bi-moon-stars",
-    unit: "Satu set",
-    visualClass: "visual-pajamas",
-    cardImage: "img/produk/pajamas/biru.png",
-    gallery: [
-      "img/produk/pajamas/biru.png",
-      "img/produk/pajamas/cream.png",
-      "img/produk/pajamas/pink.png",
-      "img/produk/pajamas/A1.png",
-    ],
-    rating: 4.9,
-    sold: "241",
-    reviewsCount: "73",
-    options: {
-      colors: [
-        {
-          name: "Biru",
-          value: "#5c88a8",
-          image: "img/produk/pajamas/biru.png",
-        },
-        {
-          name: "Cream",
-          value: "#e7d4b5",
-          image: "img/produk/pajamas/cream.png",
-        },
-        {
-          name: "Pink",
-          value: "#df9cab",
-          image: "img/produk/pajamas/pink.png",
-        },
-      ],
-      sizes: ["L", "XXL"],
-    },
-    specs: ["Ukuran: L dan XXL", "Warna: Biru, pink, dan cream"],
-    detail:
-      "Pajamas set floral atasan dan celana dengan pilihan warna biru, cream, dan pink. Tersedia dalam ukuran L dan XXL.",
-  },
-  {
-    id: 1,
-    name: "Daster Taupe",
-    category: "Daster",
-    price: 0,
-    desc: "Daster motif bernuansa taupe dengan lengan pendek dan kancing depan.",
-    icon: "bi-flower1",
-    unit: "Satu pcs",
-    visualClass: "visual-daster",
-    cardImage: "img/produk/daster/Daster Taupe-1.png",
-    gallery: [
-      "img/produk/daster/Daster Taupe-1.png",
-      "img/produk/daster/Daster Taupe-2.png",
-    ],
-    specs: [
-      "Warna: Taupe",
-      "Model: Lengan pendek, kerah bulat, dan kancing depan",
-      "Bahan dan ukuran: Konfirmasi kepada admin",
-    ],
-    detail:
-      "Daster bermotif bernuansa taupe untuk menemani waktu santai di rumah. Model lengan pendek dengan kerah bulat dan kancing depan. Lihat galeri untuk detail motif; informasi bahan, ukuran, harga, dan stok dapat ditanyakan kepada admin."
-  },
-  {
-    id: 5,
-    name: "Pajamas Ayara",
-    category: "Pajamas",
-    price: 0,
-    desc: "Set piyama motif bunga dengan atasan lengan panjang dan celana panjang.",
-    icon: "bi-moon-stars",
-    unit: "Satu set",
-    visualClass: "visual-pajamas",
-    cardImage: "img/produk/pajamas/Pajamas Ayara_1.png",
-    gallery: [
-      "img/produk/pajamas/Pajamas Ayara_1.png",
-      "img/produk/pajamas/Pajamas Ayara_3.png",
-    ],
-    specs: [
-      "Motif: Bunga",
-      "Model: Atasan lengan panjang, kancing depan, dan celana panjang",
-      "Bahan dan ukuran: Konfirmasi kepada admin",
-    ],
-    detail:
-      "Pajamas Ayara hadir dengan motif bunga dalam set atasan lengan panjang berkancing depan dan celana panjang. Lihat galeri untuk detail motif dan model; informasi bahan, ukuran, harga, dan stok dapat ditanyakan kepada admin.",
-  },
-  {
-    id: 4,
-    name: "Daster Marmer",
-    category: "Daster",
-    price: 0,
-    desc: "Daster motif marmer bernuansa pink dengan pilihan ukuran XXL dan XXXXL.",
-    icon: "bi-flower1",
-    unit: "Satu pcs",
-    visualClass: "visual-daster",
-    cardImage: "img/produk/daster/Daster Marmer-1.png",
-    gallery: [
-      "img/produk/daster/Daster Marmer-1.png",
-      "img/produk/daster/Daster Marmer-2 .png",
-    ],
-    options: {
-      colors: [
-        {
-          name: "Pink Marmer",
-          value: "#c57594",
-          image: "img/produk/daster/Daster Marmer-1.png",
-        },
-      ],
-      sizes: ["XXL", "XXXXL"],
-    },
-    specs: [
-      "Ukuran: XXL dan XXXXL",
-      "Motif: Marmer bernuansa pink",
-      "Model: Lengan pendek, kerah bulat, dan kancing depan",
-      "Bahan dan ukuran dalam cm: Konfirmasi kepada admin",
-    ],
-    detail:
-      "Daster motif marmer bernuansa pink dengan lengan pendek, kerah bulat, dan kancing depan. Pilihan ukuran XXL dan XXXXL mengikuti keterangan pada foto katalog. Lihat galeri untuk detail motif dan model; bahan, ukuran dalam cm, harga, dan stok akan dikonfirmasi oleh admin.",
-  },
-  {
-    id: 7,
-    name: "Pajamas Tulip",
-    category: "Pajamas",
-    price: 0,
-    desc: "Set piyama motif tulip berbahan Royal Premium dengan atasan dan celana pendek.",
-    icon: "bi-moon-stars",
-    unit: "Satu set",
-    visualClass: "visual-pajamas",
-    cardImage: "img/produk/pajamas/Pajamas Tulip_1.png",
-    gallery: [
-      "img/produk/pajamas/Pajamas Tulip_1.png",
-      "img/produk/pajamas/Pajamas Tulip_2.png",
-    ],
-    options: {
-      colors: [],
-      sizes: ["All Size", "XXL"],
-    },
-    specs: [
-      "Bahan: Royal Premium",
-      "Ukuran: All Size dan XXL",
-      "Motif: Tulip",
-      "Model: Atasan lengan pendek, kancing depan, dan celana pendek",
-      "Ukuran dalam cm: Konfirmasi kepada admin",
-    ],
-    detail:
-      "Pajamas Tulip hadir dengan motif tulip dalam set atasan lengan pendek berkancing depan dan celana pendek. Bahan Royal Premium serta pilihan ukuran All Size dan XXL mengikuti keterangan pada foto katalog. Lihat galeri untuk detail model; ukuran dalam cm, harga, dan stok dapat dikonfirmasi kepada admin.",
-  },
-  {
-    id: 6,
-    name: "Daster Puspa",
-    category: "Daster",
-    price: 0,
-    desc: "Daster motif bunga berbahan Royal Premium dengan ukuran All Size dan XXL.",
-    icon: "bi-flower1",
-    unit: "Satu pcs",
-    visualClass: "visual-daster",
-    cardImage: "img/produk/daster/Daster Puspa_1.png",
-    gallery: [
-      "img/produk/daster/Daster Puspa_1.png",
-      "img/produk/daster/Daster Puspa_2.png",
-    ],
-    options: {
-      colors: [],
-      sizes: ["All Size", "XXL"],
-    },
-    specs: [
-      "Bahan: Royal Premium",
-      "Ukuran: All Size dan XXL",
-      "Motif: Bunga",
-      "Model: Lengan pendek dan kancing depan",
-      "Ukuran dalam cm: Konfirmasi kepada admin",
-    ],
-    detail:
-      "Daster Puspa bermotif bunga dengan lengan pendek dan kancing depan. Bahan Royal Premium serta pilihan ukuran All Size dan XXL mengikuti keterangan pada foto katalog. Lihat galeri untuk detail model; ukuran dalam cm, harga, dan stok dapat dikonfirmasi kepada admin.",
-  },
-  {
-    id: 3,
-    name: "Mukena Polkadot",
-    category: "Mukena",
-    price: 0,
-    desc: "Mukena motif polkadot dengan detail kepala elastis dan tas senada.",
-    icon: "bi-moon-stars",
-    unit: "Satu set",
-    visualClass: "visual-mukena",
-    cardImage: "img/produk/mukena/mukena_putih.jpeg",
-    gallery: [
-      "img/produk/mukena/mukena_putih.jpeg",
-      "img/produk/mukena/mukena_abu.jpeg",
-    ],
-    options: {
-      colors: [
-        {
-          name: "Putih",
-          value: "#f5f3ef",
-          image: "img/produk/mukena/mukena_putih.jpeg",
-        },
-        {
-          name: "Ungu Dusty Titik Abu Tua",
-          value: "#aa929e",
-          image: "img/produk/mukena/mukena_abu.jpeg",
-        },
-      ],
-      sizes: [],
-    },
-    specs: [
-      "Motif: Polkadot",
-      "Detail: Kepala elastis dan tas mukena senada",
-      "Ukuran dan jenis bahan: Konfirmasi kepada admin",
-    ],
-    detail:
-      "Mukena polkadot dengan pilihan putih dan ungu dusty bertitik abu tua sesuai foto katalog. Dilengkapi detail kepala elastis serta tas senada yang praktis dibawa. Informasi ukuran, jenis bahan, harga, dan ketersediaan warna dapat dikonfirmasi kepada admin."
-  },
+  product(13, "Pajamas", "Blue",
+    "Piyama biru muda berlengan pendek dengan celana panjang.",
+    "img/produk/Pajamas/Pajamas Blue/Pajamas Blue_1.png",
+    "img/produk/Pajamas/Pajamas Blue/Pajamas Blue_2.png",
+    "img/produk/Pajamas/Pajamas Blue/Pajamas Blue_3.png",
+    "img/produk/Pajamas/Pajamas Blue/Pajamas Blue_4.png"),
+  product(14, "Pajamas", "Green",
+    "Piyama hijau pastel dengan atasan dan celana pendek.",
+    "img/produk/Pajamas/Pajamas Green/Pajamas Green_1.png",
+    "img/produk/Pajamas/Pajamas Green/Pajamas Green_2.png",
+    "img/produk/Pajamas/Pajamas Green/Pajamas Green_3.png",
+    "img/produk/Pajamas/Pajamas Green/Pajama Green_4.png"),
+  product(15, "Pajamas", "Leopard Pink",
+    "Motif leopard merah muda dengan celana panjang.",
+    "img/produk/Pajamas/Pajamas Leopard Pink/Pink Leopard Pink_1.png",
+    "img/produk/Pajamas/Pajamas Leopard Pink/Pink Leopard Pink_2.png",
+    "img/produk/Pajamas/Pajamas Leopard Pink/Pink Leopard Pink_3.png",
+    "img/produk/Pajamas/Pajamas Leopard Pink/Pink Leopard Pink_4.png"),
+  product(16, "Pajamas", "Pink",
+    "Piyama merah muda berlengan panjang dengan celana senada.",
+    "img/produk/Pajamas/Pajamas Pink/Pajamas Pink_1.png"),
+  product(17, "Pajamas", "Polkadot Butter Yellow",
+    "Polkadot kecil pada setelan pendek berwarna kuning mentega.",
+    "img/produk/Pajamas/Pajamas Polkadot Butter Yellow/Pokladot Butter Yellow_1.png",
+    "img/produk/Pajamas/Pajamas Polkadot Butter Yellow/Pokladot Butter Yellow_2.png",
+    "img/produk/Pajamas/Pajamas Polkadot Butter Yellow/Pokladot Butter Yellow_3.png"),
+  product(18, "Pajamas", "Sahara",
+    "Piyama lengan panjang bermotif abstrak bernuansa pasir.",
+    "img/produk/Pajamas/Pajamas Sahara/Pajamas Sahara_1.png"),
+  product(19, "Pajamas", "Salur Blue – Celana Panjang",
+    "Atasan lengan pendek dan celana panjang bergaris biru putih.",
+    "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Panjang/1. Salur Blue_PDPJ_1.png",
+    "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Panjang/1. Salur Blue_PDPJ_2.png",
+    "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Panjang/1. Salur Blue_PDPJ_3.png",
+    "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Panjang/1. Salur Blue_PDPJ_4.png"),
+  product(20, "Pajamas", "Salur Blue – Celana Pendek",
+    "Atasan dan celana pendek dengan garis biru putih.",
+    "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Pendek/1. Pajamas Salur blue_1.png",
+    "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Pendek/1. Pajamas Salur blue_2.png",
+    "img/produk/Pajamas/Pajamas Salur Blue/Lengan Pendek_Celana Pendek/1. Pajamas Salur blue_3.png"),
+  product(10, "One Set", "Azalea Lurus",
+    "Atasan lurus bermotif dedaunan hijau dan bunga jingga.",
+    "img/produk/One Set/One Set Azalea/2. One Set Azalea_Lurus/One Set Azalea_Lurus_1.png",
+    "img/produk/One Set/One Set Azalea/2. One Set Azalea_Lurus/One Set Azalea_Lurus_2.png",
+    "img/produk/One Set/One Set Azalea/2. One Set Azalea_Lurus/One Set Azalea_Lurus_3.png",
+    "img/produk/One Set/One Set Azalea/2. One Set Azalea_Lurus/One Set Azalea_Lurus_4.png"),
+  product(11, "One Set", "Azalea Serut",
+    "Atasan serut dengan motif botani bernuansa krem.",
+    "img/produk/One Set/One Set Azalea/1. One Set Azalea_Srut/One Set Azalea_Serut_1.png",
+    "img/produk/One Set/One Set Azalea/1. One Set Azalea_Srut/One Set Azalea_Serut_2.png",
+    "img/produk/One Set/One Set Azalea/1. One Set Azalea_Srut/One Set Azalea_Serut_3.png",
+    "img/produk/One Set/One Set Azalea/1. One Set Azalea_Srut/One Set Azalea_Serut_4.png"),
+  product(8, "One Set", "Floral Pastel Lurus",
+    "Atasan lurus dan celana lebar bermotif bunga pastel.",
+    "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Lurus/One Set Floral Pastel_Lurus_1.png",
+    "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Lurus/One Set Floral Pastel_Lurus_2.png",
+    "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Lurus/One Set Floral Pastel_Lurus_3.png",
+    "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Lurus/One Set Floral Pastel_Lurus_4.png"),
+  product(9, "One Set", "Floral Pastel Serut",
+    "Atasan serut dan celana panjang bermotif bunga pastel.",
+    "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Srut/One Set Floral Pastel_Srut_1.png",
+    "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Srut/One Set Floral Pastel_Srut_2.png",
+    "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Srut/One Set Floral Pastel_Srut_3.png",
+    "img/produk/One Set/One Set Floral Pastel/One Set Floral Pastel Srut/One Set Floral Pastel_Srut_4.png"),
+  product(12, "One Set", "Pretty Bloom",
+    "Setelan bermotif bunga merah besar dengan dasar krem.",
+    "img/produk/One Set/One Set Pretty Bloom/One Set Pretty Bloom_1.png",
+    "img/produk/One Set/One Set Pretty Bloom/One Set Pretty Bloom_2.png",
+    "img/produk/One Set/One Set Pretty Bloom/One Set Pretty Bloom_3.png",
+    "img/produk/One Set/One Set Pretty Bloom/One Set Pretty Bloom_4.png"),
+  product(1, "Gamis", "Anaya Flora",
+    "Bunga bernuansa kuning keemasan dengan aksen daun hijau.",
+    "img/produk/Gamis/Gamis Anaya Flora/Gamis Anaya Flora_1.png"),
+  product(2, "Gamis", "Rosella Bloom",
+    "Bunga merah muda di atas dasar merah bernuansa anggur.",
+    "img/produk/Gamis/Gamis Rosella Bloom/Gamis Rosella Bloom_1.png"),
+  product(3, "Mukenah", "Nayara Blue",
+    "Motif bunga lembut dalam nuansa biru muda.",
+    "img/produk/Mukenah/Nayara Blue/Nayara Blue_1.png"),
+  product(4, "Mukenah", "Nayara Cream",
+    "Warna krem hangat dengan motif bunga halus.",
+    "img/produk/Mukenah/Nayara Cream/Nayara Cream_1.png"),
+  product(5, "Mukenah", "Nayara Green",
+    "Hijau lembut dengan motif bunga bernuansa pastel.",
+    "img/produk/Mukenah/Nayara Green/Nayara Green_1.png"),
+  product(6, "Mukenah", "Nayara Noir",
+    "Motif bunga terang yang kontras dengan dasar hitam.",
+    "img/produk/Mukenah/Nayara Noir/Nayara Noir_1.png",
+    "img/produk/Mukenah/Nayara Noir/Nayara Noir_2.png",
+    "img/produk/Mukenah/Nayara Noir/Nayara Noir_3.png"),
+  product(7, "Mukenah", "Nayara Violet",
+    "Ungu lilac dengan motif bunga senada.",
+    "img/produk/Mukenah/Nayara Violet/Nayara Violet_1.png"),
 ];
 
 let cart = [];
@@ -230,7 +134,7 @@ let checkoutMode = "detail";
 let productSearchQuery = "";
 let productCategoryFilter = "";
 let productPage = 1;
-const productsPerPage = 4;
+const productsPerPage = 8;
 
 function formatRupiah(number) {
   return new Intl.NumberFormat("id-ID", {
@@ -238,6 +142,21 @@ function formatRupiah(number) {
     currency: "IDR",
     minimumFractionDigits: 0,
   }).format(number);
+}
+
+function priceLabel(amount) {
+  return amount > 0 ? formatRupiah(amount) : "Tanya admin";
+}
+
+function renderCategoryPrices() {
+  const list = document.getElementById("categoryPrices");
+  list.innerHTML = Object.entries(categoryPrices).map(([name, price]) => {
+    const message = `Halo Admin Pertiwi Fashion, boleh lihat pilihan model dan ukuran ${name} yang tersedia?`;
+    return `<a class="category-price" href="https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">
+      <span>${name}</span><strong>${priceLabel(price)}</strong>
+      <i class="bi bi-whatsapp" aria-label="Tanya model ke admin"></i>
+    </a>`;
+  }).join("");
 }
 
 function renderProductVisual(
@@ -261,7 +180,7 @@ function renderProducts() {
   const productList = document.getElementById("productList");
   const productPagination = document.getElementById("productPagination");
   const productFilterStatus = document.getElementById("productFilterStatus");
-  const keyword = productSearchQuery.trim().toLowerCase();
+  const keyword = productSearchQuery.trim().toLowerCase().replaceAll("piyama", "pajamas").replace(/\bmukena\b/g, "mukenah");
   const visibleProducts = products.filter((product) => {
     const matchesKeyword = keyword
       ? [product.name, product.category, product.desc, product.unit]
@@ -274,6 +193,9 @@ function renderProducts() {
       : true;
 
     return matchesKeyword && matchesCategory;
+  });
+  document.querySelectorAll(".collection-tabs a").forEach(link => {
+    link.setAttribute("aria-current", String(link.dataset.categoryFilter === productCategoryFilter));
   });
   if (productFilterStatus) {
     productFilterStatus.innerHTML = productCategoryFilter
@@ -318,13 +240,13 @@ function renderProducts() {
           <h5 class="product-title">${product.name}</h5>
           <p class="product-desc">${product.desc}</p>
           <div class="product-meta">
-            <strong class="product-price">Rp. xxx.xxx</strong>
+            <strong class="product-price">${priceLabel(product.price)}</strong>
             <span class="product-unit">${product.unit}</span>
           </div>
           ${product.options?.colors?.length ? `<div class="product-swatches" aria-label="Pilihan warna">${product.options.colors.map((color) => `<span class="product-swatch" style="--swatch-color: ${color.value}" title="${color.name}" aria-label="${color.name}"></span>`).join("")}</div>` : ""}
           <div class="product-actions">
             <button class="btn btn-success" type="button" onclick="addToCart(${product.id})">
-              <i class="bi bi-bag-plus"></i> Tambah ke keranjang
+              <i class="bi bi-bag-plus"></i> ${product.options.sizes.length > 1 ? "Pilih ukuran" : "Tambah ke keranjang"}
             </button>
             <button class="product-detail-link" type="button" onclick="openProductDetail(${product.id})">
               Lihat detail <i class="bi bi-arrow-right"></i>
@@ -356,7 +278,7 @@ function renderProductPagination(totalProducts, totalPages) {
       onclick="changeProductPage(-1)"
       ${productPage === 1 ? "disabled" : ""}
     >
-      <i class="bi bi-chevron-left"></i> Previous
+      <i class="bi bi-chevron-left"></i> Sebelumnya
     </button>
     <span>Halaman ${productPage} dari ${totalPages}</span>
     <button
@@ -365,7 +287,7 @@ function renderProductPagination(totalProducts, totalPages) {
       onclick="changeProductPage(1)"
       ${productPage === totalPages ? "disabled" : ""}
     >
-      Next <i class="bi bi-chevron-right"></i>
+      Berikutnya <i class="bi bi-chevron-right"></i>
     </button>
   `;
 }
@@ -391,6 +313,13 @@ function openProductDetail(productId) {
   const product = products.find((item) => item.id === productId);
   if (!product) return;
 
+  selectDetailProduct(product);
+  const modalElement = document.getElementById("productDetailModal");
+  const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+  modal.show();
+}
+
+function selectDetailProduct(product) {
   detailProduct = product;
   detailQty = 1;
   detailVariant = product.variants?.[0] || "";
@@ -399,9 +328,24 @@ function openProductDetail(productId) {
   detailImage = getProductGallery(product)[0];
 
   renderProductDetail();
-  const modalElement = document.getElementById("productDetailModal");
-  const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
-  modal.show();
+}
+
+function moveSlide(step) {
+  const slides = detailProduct.gallery;
+  if (slides.length < 2) return;
+  showSlide((slides.indexOf(detailImage) + step + slides.length) % slides.length);
+}
+
+function showSlide(index) {
+  const gallery = document.querySelector("#productDetailContent .product-detail-gallery");
+  detailImage = detailProduct.gallery[index];
+  const image = gallery.querySelector(".detail-visual");
+  image.src = detailImage;
+  image.alt = detailProduct.name + " · Foto " + (index + 1);
+  gallery.querySelector(".slide-position").textContent = index + 1;
+  gallery.querySelectorAll(".detail-thumbs button").forEach((button, i) => {
+    button.setAttribute("aria-current", String(i === index));
+  });
 }
 
 function renderProductDetail() {
@@ -409,7 +353,8 @@ function renderProductDetail() {
   if (!content || !detailProduct) return;
 
   const product = detailProduct;
-  const gallery = getProductGallery(product);
+  const slides = product.gallery;
+  const position = slides.indexOf(detailImage) + 1;
   const variants = product.variants || [];
   const options = product.options;
 
@@ -419,21 +364,23 @@ function renderProductDetail() {
         <div class="detail-main-image">
           ${renderProductVisual(product, "detail-visual", detailImage)}
         </div>
-        <div class="detail-thumbs">
-          ${gallery
-            .map(
-              (image) => `
-                <button
-                  class="${image === detailImage ? "active" : ""}"
-                  type="button"
-                  onclick="setDetailImage('${image}')"
-                >
-                  ${renderProductVisual(product, "detail-thumb-visual", image)}
-                </button>
-              `,
-            )
-            .join("")}
-        </div>
+        ${slides.length > 1 ? `
+          <div class="slide-controls">
+            <button type="button" aria-label="Foto sebelumnya" onclick="moveSlide(-1)">&#8592;</button>
+            <span aria-live="polite" aria-atomic="true">
+              Foto <span class="slide-position">${position}</span> / ${slides.length}
+            </span>
+            <button type="button" aria-label="Foto berikutnya" onclick="moveSlide(1)">&#8594;</button>
+          </div>
+          <div class="detail-thumbs" role="group" aria-label="Foto ${product.name}">
+            ${slides.map((image, index) => `
+              <button type="button" aria-current="${image === detailImage}"
+                aria-label="Lihat foto ${index + 1}" onclick="showSlide(${index})">
+                ${renderProductVisual(product, "detail-thumb-visual", image)}
+              </button>
+            `).join("")}
+          </div>
+        ` : ""}
         <div class="detail-share">
           <span>Kunjungi toko:</span>
           <a href="${getMarketplaceSearchUrl("tiktok", product.name)}" target="_blank" rel="noopener noreferrer" aria-label="Cari ${product.name} di TikTok">
@@ -455,13 +402,14 @@ function renderProductDetail() {
 
         <div class="detail-price-box">
           <span>Harga</span>
-          <strong>Rp. xxx.xxx</strong>
+          <strong>${priceLabel(product.price)}</strong>
           <small>${product.unit}</small>
         </div>
 
         ${
           options
             ? `
+          ${options.colors?.length ? `
           <div class="detail-option-row align-start">
             <span>Warna</span>
             <div class="detail-variants">
@@ -481,16 +429,18 @@ function renderProductDetail() {
                 .join("")}
             </div>
           </div>
+          ` : ""}
           ${options.sizes?.length ? `
           <div class="detail-option-row align-start">
             <span>Ukuran</span>
             <div class="detail-variants">
-              ${options.sizes
+              ${options.sizes.length === 1 ? `<strong>${options.sizes[0]}</strong>` : options.sizes
                 .map(
                   (size) => `
                     <button
                       class="${size === detailSize ? "active" : ""}"
                       type="button"
+                      aria-pressed="${size === detailSize}"
                       onclick="setDetailSize('${size}')"
                     >
                       ${size}
@@ -540,7 +490,7 @@ function renderProductDetail() {
             <i class="bi bi-list-check"></i> Tambahkan Permintaan
           </button>
           <button class="detail-buy-btn" type="button" onclick="buyDetailNow()">
-            Tanyakan Harga WA
+            Pesan via WhatsApp
           </button>
         </div>
       </div>
@@ -559,11 +509,20 @@ function renderProductDetail() {
       
     </div>
   `;
-}
-
-function setDetailImage(image) {
-  detailImage = image;
-  renderProductDetail();
+  if (slides.length < 2) return;
+  const photo = content.querySelector(".detail-main-image");
+  let start;
+  photo.ontouchstart = event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  };
+  photo.ontouchend = event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) moveSlide(dx < 0 ? 1 : -1);
+  };
 }
 
 function setDetailVariant(variant) {
@@ -581,6 +540,7 @@ function setDetailColor(color) {
 }
 
 function setDetailSize(size) {
+  if (!detailProduct?.options.sizes.includes(size)) return;
   detailSize = size;
   renderProductDetail();
 }
@@ -654,12 +614,23 @@ function buyProductNow(productId) {
   paymentModal.show();
 }
 
+const productGrams = { Pajamas: 400, Mukenah: 600 };
+
+function packageWeight(items) {
+  if (items.some(item => !productGrams[item.category])) return "Konfirmasi admin";
+  return items.reduce((grams, item) => grams + productGrams[item.category] * item.qty, 100) + " gram";
+}
+
 function renderOrderSummaryModal() {
   const content = document.getElementById("paymentContent");
   if (!content) return;
 
   const orderSummary = getCheckoutSummary();
   if (!orderSummary) return;
+
+  const subtotal = orderSummary.items.every(item => item.price > 0)
+    ? formatRupiah(orderSummary.total)
+    : "Tunggu konfirmasi admin";
 
   content.innerHTML = `
     <div class="payment-layout order-summary-layout">
@@ -674,7 +645,8 @@ function renderOrderSummaryModal() {
               (item) => `
                 <div>
                   <span>${item.name}</span>
-                  <small>${item.variant ? `${item.variant} | ` : ""}${item.unit} x ${item.qty}</small>
+                  <strong>${priceLabel(item.price * item.qty)}</strong>
+                  <small><b class="order-size">Ukuran: ${item.variant}</b> · ${item.unit} × ${item.qty}</small>
                 </div>
               `,
             )
@@ -684,15 +656,25 @@ function renderOrderSummaryModal() {
           <small>Jumlah Item</small>
           <strong>${orderSummary.qty}</strong>
         </div>
+        <div class="payment-summary-row">
+          <small>Subtotal produk</small>
+          <strong>${subtotal}</strong>
+        </div>
+        <p class="mt-3 mb-2">
+          <strong>Dikirim dari</strong><br>
+          ${shippingOrigin.village}, Kec. ${shippingOrigin.district},
+          Kab. ${shippingOrigin.regency}, ${shippingOrigin.province} ${shippingOrigin.postalCode}
+        </p>
+        <p>Estimasi berat termasuk kemasan <strong>${packageWeight(orderSummary.items)}</strong>.</p>
         <div class="payment-summary-note">
-          <small>Harga, MOQ, dan stok akan dikonfirmasi oleh admin melalui WhatsApp.</small>
+          <small>Admin akan mengonfirmasi stok, minimum pembelian, harga, dan ongkir melalui WhatsApp.</small>
         </div>
       </div>
 
       <div class="payment-methods order-summary-action">
         <div class="payment-section-header">
           <span>Informasi Pelanggan</span>
-          <small>Isi nama dan alamat lengkap agar admin sales dapat memproses pesanan Anda.</small>
+          <small>Lengkapi data penerima untuk meminta ongkir melalui WhatsApp.</small>
         </div>
         <div class="checkout-form-group">
           <label for="customerFullName">Nama Lengkap</label>
@@ -700,28 +682,80 @@ function renderOrderSummaryModal() {
         </div>
 
         <div class="checkout-form-group">
-          <label for="customerAddress">Alamat Lengkap</label>
-          <textarea id="customerAddress" rows="3" placeholder="Masukkan alamat lengkap"></textarea>
+          <label for="checkoutPhone">Nomor WhatsApp</label>
+          <input id="checkoutPhone" type="tel" autocomplete="tel" placeholder="Contoh 081234567890" />
+        </div>
+        <div class="checkout-form-group">
+          <label for="checkoutSizes">Ukuran yang dipilih</label>
+          <output id="checkoutSizes">${orderSummary.items.map(item =>
+            `<span>${orderSummary.items.length > 1 ? item.name + " · " : ""}<b>${item.variant}</b> × ${item.qty}</span>`
+          ).join("")}</output>
+        </div>
+        <div class="checkout-form-group">
+          <label for="checkoutVariant">Catatan tambahan (opsional)</label>
+          <input id="checkoutVariant" placeholder="Contoh, bungkus terpisah" />
+        </div>
+        <div class="checkout-form-group">
+          <label for="customerAddress">Alamat Lengkap Penerima</label>
+          <textarea id="customerAddress" rows="3" placeholder="Jalan, nomor rumah, kelurahan, kecamatan, kabupaten/kota, provinsi, dan kode pos"></textarea>
         </div>
 
         <div class="payment-note">
           <i class="bi bi-whatsapp"></i>
-          <p>Lengkapi nama dan alamat untuk dapat mengirim pesanan ke admin sales.</p>
+          <p>Kirim pesanan untuk mengetahui total termasuk ongkir. Tunggu konfirmasi admin sebelum membayar.</p>
         </div>
 
         <button class="payment-confirm-btn" type="button" onclick="sendOrderToWhatsApp()">
-          <i class="bi bi-whatsapp"></i> Buat Pesanan
+          <i class="bi bi-whatsapp"></i> Hubungi Admin Pertiwi Fashion
         </button>
+
+        <details class="mt-3 border-top pt-3">
+          <summary class="fw-bold">Sudah dapat total? Lihat cara bayar</summary>
+          <p class="my-3">Bayar sesuai total termasuk ongkir yang dikonfirmasi admin ya, Kak.</p>
+          <label for="checkoutMethod" class="fw-bold">Metode pembayaran</label>
+          <select id="checkoutMethod" class="form-select my-2" onchange="showPaymentMethod(this.value)">
+            <option value="Mandiri">Transfer Bank Mandiri</option>
+            <option value="QRIS">QRIS</option>
+          </select>
+          <div id="mandiriInfo" class="bg-light rounded p-3">
+            Silakan transfer ke rekening Bank Mandiri<br>
+            <strong class="fs-5" id="mandiriNumber">134-00-0002575-8</strong><br>
+            Atas nama Maya Priyadi<br>
+            <button type="button" class="btn btn-outline-dark btn-sm mt-2" onclick="copyMandiriNumber(this)">Salin nomor rekening</button>
+          </div>
+          <div id="qrisInfo" hidden>
+            Pindai QRIS dan pastikan penerimanya PERTIWI FASHION. Masukkan nominal secara manual.
+            <a href="img/qris-pertiwi.jpeg" target="_blank" rel="noopener">
+              <img class="img-fluid d-block" src="img/qris-pertiwi.jpeg" alt="QRIS Pertiwi Fashion, buka ukuran penuh">
+            </a>
+            <a href="img/qris-pertiwi.jpeg" download>Unduh gambar QRIS</a>
+          </div>
+          <p class="mt-3 mb-0">Setelah membayar, lampirkan foto bukti pembayaran di chat WhatsApp agar pesanan bisa segera kami proses. Terima kasih! ❤️</p>
+          <button class="payment-confirm-btn" type="button" onclick="sendOrderToWhatsApp(true)">
+            <i class="bi bi-whatsapp"></i> Konfirmasi Pembayaran
+          </button>
+        </details>
       </div>
     </div>
   `;
 }
 
-function sendPaymentConfirmation() {
-  sendOrderToWhatsApp();
+function showPaymentMethod(method) {
+  document.getElementById("mandiriInfo").hidden = method !== "Mandiri";
+  document.getElementById("qrisInfo").hidden = method !== "QRIS";
 }
 
-function sendOrderToWhatsApp() {
+async function copyMandiriNumber(button) {
+  const number = document.getElementById("mandiriNumber").textContent.replaceAll("-", "");
+  try {
+    await navigator.clipboard.writeText(number);
+    button.textContent = "Nomor tersalin";
+  } catch {
+    window.prompt("Salin nomor rekening Mandiri", number);
+  }
+}
+
+function sendOrderToWhatsApp(confirmPayment = false) {
   const orderSummary = getCheckoutSummary();
   if (!orderSummary) return;
 
@@ -738,6 +772,14 @@ function sendOrderToWhatsApp() {
     return;
   }
 
+  const phone = document.getElementById("checkoutPhone");
+  const number = phone.value.replace(/[\s()-]/g, "");
+  if (!/^\+?[0-9]{9,15}$/.test(number)) {
+    alert("Masukkan nomor WhatsApp yang valid.");
+    phone.focus();
+    return;
+  }
+
   if (!customerAddress) {
     alert("Alamat lengkap wajib diisi.");
     document.getElementById("customerAddress")?.focus();
@@ -745,25 +787,35 @@ function sendOrderToWhatsApp() {
   }
 
   const lines = [
-    "Halo admin sales,",
-    `saya bernama : ${customerName}`,
-    `alamat lengkap : ${customerAddress}`,
-    "ingin membuat pesanan:",
+    "Halo Admin Pertiwi Fashion,",
+    `Nama: ${customerName}`,
+    `Alamat lengkap: ${customerAddress}`,
+    `WhatsApp: ${number}`,
+    confirmPayment ? "Konfirmasi pembayaran pesanan:" : "Saya ingin memesan:",
     "",
   ];
 
   orderSummary.items.forEach((item, index) => {
     lines.push(`${index + 1}. ${item.name}`);
     if (item.variant) {
-      lines.push(`   Varian: ${item.variant}`);
+      lines.push(`   Ukuran: ${item.variant}`);
     }
     lines.push(`   Qty: ${item.qty}`);
     lines.push(`   Satuan: ${item.unit}`);
+    lines.push(`   Harga: ${priceLabel(item.price)}`);
     lines.push("");
   });
 
+  if (orderSummary.items.every(item => item.price > 0)) {
+    lines.push(`Subtotal tanpa ongkir: ${formatRupiah(orderSummary.total)}`);
+  }
+  lines.push(`Estimasi berat termasuk kemasan: ${packageWeight(orderSummary.items)}`);
+  const notes = document.getElementById("checkoutVariant").value.trim();
+  if (notes) lines.push(`Catatan: ${notes}`);
   lines.push(
-    "Mohon bantu cek stok, harga, dan MOQ untuk order ini. Terima kasih.",
+    confirmPayment
+      ? `Metode pembayaran: ${document.getElementById("checkoutMethod").value}. Mohon periksa bukti pembayaran saya. Terima kasih!`
+      : "Mohon cek stok dan informasikan ongkir serta total pembayaran ke alamat di atas. Terima kasih!",
   );
 
   window.open(
@@ -783,7 +835,7 @@ function getCheckoutSummary() {
       subtitle: `${cart.length} produk | ${qty} item`,
       items: cart,
       qty,
-      total: 0,
+      total: cart.reduce((sum, item) => sum + item.price * item.qty, 0),
     };
   }
 
@@ -792,9 +844,7 @@ function getCheckoutSummary() {
   const selectedVariant = getSelectedDetailVariant();
   return {
     title: detailProduct.name,
-    subtitle: selectedVariant
-      ? `${selectedVariant} | ${detailProduct.unit}`
-      : detailProduct.unit,
+    subtitle: detailProduct.unit,
     items: [
       {
         ...detailProduct,
@@ -809,16 +859,13 @@ function getCheckoutSummary() {
 
 function addToCart(productId) {
   const product = products.find((item) => item.id === productId);
-  const existingItem = cart.find((item) => item.id === productId);
+  if (!product) return;
+  if (product.options.sizes.length > 1) return openProductDetail(productId);
 
-  if (existingItem) {
-    existingItem.qty += 1;
-  } else {
-    cart.push({
-      ...product,
-      qty: 1,
-    });
-  }
+  const variant = product.options.sizes[0];
+  const existingItem = cart.find(item => item.id === productId && item.variant === variant);
+  if (existingItem) existingItem.qty += 1;
+  else cart.push({ ...product, variant, qty: 1 });
 
   renderCart();
 }
@@ -830,6 +877,11 @@ function renderCart() {
 
   const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
 
+  const subtotal = document.getElementById("cartSubtotal");
+  subtotal.hidden = !cart.length;
+  subtotal.textContent = cart.every(item => item.price > 0)
+    ? "Subtotal tanpa ongkir " + formatRupiah(cart.reduce((sum, item) => sum + item.price * item.qty, 0))
+    : "Subtotal dikonfirmasi admin";
   cartCount.innerText = totalQty;
   cartTotal.innerText = `${totalQty} item`;
 
@@ -845,7 +897,7 @@ function renderCart() {
 
   cartItems.innerHTML = cart
     .map(
-      (item) => `
+      (item, index) => `
     <div class="cart-item">
       <div>
         <h6>${item.name}</h6>
@@ -854,11 +906,11 @@ function renderCart() {
 
       <div class="text-end">
         <div class="mb-2">
-          <button class="qty-btn" onclick="decreaseQty(${item.id})">-</button>
+          <button class="qty-btn" onclick="decreaseQty(${index})">-</button>
           <span class="mx-2">${item.qty}</span>
-          <button class="qty-btn" onclick="increaseQty(${item.id})">+</button>
+          <button class="qty-btn" onclick="increaseQty(${index})">+</button>
         </div>
-        <strong>Permintaan</strong>
+        <strong>${priceLabel(item.price * item.qty)}</strong>
       </div>
     </div>
   `,
@@ -866,23 +918,15 @@ function renderCart() {
     .join("");
 }
 
-function increaseQty(productId) {
-  const item = cart.find((item) => item.id === productId);
-  if (item) {
-    item.qty += 1;
-  }
+function increaseQty(index) {
+  if (cart[index]) cart[index].qty += 1;
   renderCart();
 }
 
-function decreaseQty(productId) {
-  const item = cart.find((item) => item.id === productId);
-
-  if (item && item.qty > 1) {
-    item.qty -= 1;
-  } else {
-    cart = cart.filter((item) => item.id !== productId);
-  }
-
+function decreaseQty(index) {
+  if (!cart[index]) return;
+  if (cart[index].qty > 1) cart[index].qty -= 1;
+  else cart.splice(index, 1);
   renderCart();
 }
 
@@ -953,6 +997,7 @@ function initProductSearch() {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     productPage = 1;
+    productCategoryFilter = "";
     productSearchQuery = input.value;
     renderProducts();
     document.getElementById("produk")?.scrollIntoView({ behavior: "smooth" });
@@ -960,6 +1005,7 @@ function initProductSearch() {
 
   input.addEventListener("input", () => {
     productPage = 1;
+    productCategoryFilter = "";
     productSearchQuery = input.value;
     renderProducts();
   });
@@ -987,6 +1033,15 @@ function initCategoryFilters() {
     });
 }
 
+document.getElementById("productDetailModal")?.addEventListener("keydown", event => {
+  if (!detailProduct || detailProduct.gallery.length < 2 || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    moveSlide(event.key === "ArrowLeft" ? -1 : 1);
+  }
+});
+
+renderCategoryPrices();
 initProductSearch();
 initCategoryFilters();
 renderProducts();
