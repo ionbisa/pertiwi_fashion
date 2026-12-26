@@ -175,18 +175,14 @@
     />
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=ukuran-2" />
+    <link rel="stylesheet" href="style.css?v=boutique-4" />
   </head>
   <body>
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-light fixed-top site-navbar">
       <div class="container">
         <a class="navbar-brand fw-bold" href="#home">
-          <img
-            src="img/logo/logo.png"
-            alt="Pertiwi Fashion"
-            class="brand-logo"
-          />
+          <img src="img/logo/logo.png" alt="" class="brand-logo" />
           Pertiwi Fashion
         </a>
 
@@ -195,6 +191,9 @@
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu"
+          aria-expanded="false"
+          aria-label="Menu utama"
         >
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -218,7 +217,7 @@
                 <input
                   type="search"
                   id="productSearch"
-                  placeholder="Cari produk atau motif..."
+                  placeholder="Cari produk…"
                   aria-label="Cari produk"
                 />
                 <button type="submit" aria-label="Cari produk">
@@ -242,7 +241,7 @@
                 data-bs-target="#cartCanvas"
                 aria-label="Buka keranjang"
               >
-                <i class="bi bi-cart3"></i>
+                <i class="bi bi-bag"></i>
                 <span id="cartCount" class="header-cart-count">0</span>
               </button>
             </li>
@@ -254,37 +253,33 @@
     <!-- Hero -->
     <section id="home" class="hero-section">
       <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-6">
-            <span class="hero-eyebrow">Pertiwi Fashion · Cirebon</span>
-            <h1 class="hero-title">Nyaman Dipakai,<br />Cantik Setiap Hari</h1>
-            <p class="hero-text">
-              Temukan pakaian rumahan dan kebutuhan ibadah yang terasa nyaman,
-              dengan pilihan motif manis untuk menemani hari-harimu.
-            </p>
-            <div class="d-flex gap-3 flex-wrap">
-              <a href="#produk" class="btn btn-success btn-lg hero-cta">
-                Belanja Sekarang <i class="bi bi-arrow-right"></i>
-              </a>
-            </div>
-            <a class="hero-help-link" href="#kontak"
-              >Butuh bantuan memilih? Hubungi kami</a
-            >
+        <div class="hero-copy">
+          <span class="hero-eyebrow">Koleksi Pertiwi · Cirebon</span>
+          <h1 class="hero-title">
+            Nyaman Dipakai,<br /><em>Cantik Setiap Hari</em>
+          </h1>
+          <p class="hero-text">
+            Temukan pakaian rumahan dan kebutuhan ibadah yang terasa nyaman,
+            dengan pilihan motif manis untuk menemani hari-harimu.
+          </p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="#produk" class="btn btn-success btn-lg hero-cta">
+              Belanja Sekarang <i class="bi bi-arrow-right"></i>
+            </a>
           </div>
-
-          <div class="col-lg-6">
-            <div class="hero-product-image">
-              <img
-                src="img/logo/hero.png"
-                alt="Koleksi pilihan Pertiwi Fashion"
-                class="hero-marketplace-img"
-                fetchpriority="high"
-              />
-              <span class="hero-image-caption"
-                >Pilihan nyaman untuk setiap hari</span
-              >
-            </div>
-          </div>
+          <a class="hero-help-link" href="#kontak"
+            ><i class="bi bi-chat-heart"></i> Butuh bantuan memilih?</a
+          >
+        </div>
+        <div class="hero-frame">
+          <img
+            src="img/logo/Hero.png"
+            alt="Lima model mengenakan mukena, daster motif bunga, dan setelan piyama Pertiwi Fashion"
+            class="hero-photo"
+            width="1536"
+            height="1024"
+            fetchpriority="high"
+          />
         </div>
       </div>
     </section>
@@ -295,12 +290,14 @@
         <div class="section-heading text-center">
           <span>Produk Kami</span>
           <h2>Koleksi Pertiwi Fashion</h2>
-          <p>
-            Pilih motif bunga, salur, atau warna polos favoritmu.
-          </p>
+          <p>Pilih motif bunga, salur, atau warna polos favoritmu.</p>
         </div>
 
-        <div id="categoryPrices" aria-label="Harga koleksi" class="category-prices"></div>
+        <div
+          id="categoryPrices"
+          aria-label="Harga koleksi"
+          class="category-prices"
+        ></div>
         <nav class="collection-tabs" aria-label="Filter koleksi">
           <a href="#produk" data-category-filter="">Semua</a>
           <a href="#produk" data-category-filter="Pajamas">Pajamas</a>
@@ -399,8 +396,8 @@
             <i class="bi bi-envelope" aria-hidden="true"></i>
             <div>
               <h3>Email</h3>
-              <a href="mailto:hello@pertiwifashion.com"
-                >hello@pertiwifashion.com</a
+              <a href="mailto:info@pertiwifashion.com"
+                >info@pertiwifashion.com</a
               >
             </div>
           </div>
@@ -591,9 +588,7 @@
               rel="noopener noreferrer"
               >Chat WhatsApp</a
             >
-            <a href="mailto:hello@pertiwifashion.com"
-              >hello@pertiwifashion.com</a
-            >
+            <a href="mailto:info@pertiwifashion.com">info@pertiwifashion.com</a>
             <span>Cirebon, Jawa Barat</span>
           </div>
           <div class="footer-column footer-follow">
